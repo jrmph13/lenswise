@@ -1,0 +1,248 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap");
+
+:root {
+  --header-h: 52px;
+  line-height: 1.5;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+#root {
+  overflow-x: clip;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+/* Long words / numbers never push the page sideways */
+p,
+span,
+td,
+th,
+label {
+  overflow-wrap: anywhere;
+}
+
+/* Bigger hit areas on touch screens */
+@media (pointer: coarse) {
+  .chakra-slider__thumb {
+    width: 20px !important;
+    height: 26px !important;
+  }
+  .chakra-slider {
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+  }
+  button,
+  select {
+    min-height: 36px;
+  }
+}
+
+/* Feature phones / very small screens */
+@media (max-width: 280px) {
+  html {
+    font-size: 14px;
+  }
+}
+
+/* Respect notches and rounded corners */
+@supports (padding: env(safe-area-inset-left)) {
+  body {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+svg text {
+  fill: currentColor;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth value updates in the SVG diagram */
+svg line,
+svg rect,
+svg circle,
+svg path,
+svg polygon {
+  transition: fill 0.25s ease, stroke 0.25s ease, opacity 0.25s ease;
+}
+
+/* Slim scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(127, 135, 155, 0.45) transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgba(127, 135, 155, 0.4);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── Orientation ─────────────────────────────────────────── */
+
+/* Portrait phones & tablets: keep the diagrams from getting too tall */
+@media (orientation: portrait) {
+  .viewer-graphic > svg {
+    max-height: 48vh;
+  }
+  .app-side svg[role="img"] {
+    max-height: 42vh;
+  }
+}
+
+/* Landscape phones (short screens): side-by-side, compact header */
+@media (orientation: landscape) and (max-height: 540px) {
+  :root {
+    --header-h: 40px;
+  }
+  .app-header {
+    position: static !important;
+  }
+  .app-layout {
+    flex-direction: row !important;
+    align-items: flex-start !important;
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+  .app-side {
+    order: 0 !important;
+    width: 40% !important;
+    max-width: 380px;
+    flex-shrink: 0 !important;
+    position: sticky !important;
+    top: 0 !important;
+    max-height: 100dvh !important;
+    overflow-y: auto !important;
+    padding-left: 8px !important;
+    padding-right: 0 !important;
+    padding-top: 8px !important;
+  }
+  .app-main > * {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  .app-main > *:first-child {
+    margin-top: 8px !important;
+  }
+  .viewer-graphic > svg {
+    max-height: 62dvh;
+  }
+  .app-side svg[role="img"] {
+    max-height: 55dvh;
+  }
+}
+
+/* Very short landscape (small phones / flip phones turned sideways) */
+@media (orientation: landscape) and (max-height: 360px) {
+  html {
+    font-size: 14px;
+  }
+  .viewer-graphic > svg {
+    max-height: 70dvh;
+  }
+}
+
+/* Landscape on narrow-but-wide devices where 40% would be too cramped */
+@media (orientation: landscape) and (max-height: 540px) and (max-width: 560px) {
+  .app-layout {
+    flex-direction: column !important;
+  }
+  .app-side {
+    width: 100% !important;
+    max-width: none;
+    position: static !important;
+    max-height: none !important;
+    order: -1 !important;
+    padding-left: 0 !important;
+  }
+}
+
+.viewer-graphic > svg,
+.app-side svg[role="img"] {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+  height: auto;
+}
+
+/* ── Page backdrops ─────────────────────────────────────── */
+body[data-backdrop="grid"],
+.swatch-grid {
+  background-image: linear-gradient(var(--bd-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--bd-line) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+body[data-backdrop="dots"],
+.swatch-dots {
+  background-image: radial-gradient(var(--bd-dot) 1px, transparent 1.4px);
+  background-size: 16px 16px;
+}
+body[data-backdrop="lines"],
+.swatch-lines {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 10px,
+    var(--bd-line) 10px 11px
+  );
+}
+body[data-backdrop="paper"],
+.swatch-paper {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .4 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+body[data-backdrop] {
+  background-attachment: fixed;
+}
+.swatch-grid {
+  background-size: 5px 5px;
+}
+.swatch-dots {
+  background-size: 4px 4px;
+}
+
+h1,
+h2,
+h3 {
+  font-optical-sizing: auto;
+}

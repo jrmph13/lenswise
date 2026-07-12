@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Lenswise" />
+    <meta name="author" content="Jhames Martin" />
+    <meta property="og:title" content="Lenswise" />
+    <meta property="og:description" content="Depth of field, bokeh, exposure and camera simulator." />
+    <meta property="og:url" content="https://jhamesmartin.vercel.app/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Lenswise · Depth of Field &amp; Exposure Simulator</title>
+    <meta name="description" content="Interactive depth-of-field calculator and camera simulator: near/far focus, hyperfocal distance, sensor crop, exposure, ND filters and video settings." />
+    <meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#090c12" media="(prefers-color-scheme: dark)" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>try{var l=localStorage.getItem("dof-lang");if(l)document.documentElement.lang=l}catch(e){}</script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
