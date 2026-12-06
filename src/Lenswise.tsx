@@ -539,13 +539,13 @@ const cropFactor = isCustomSensor
       {right}
     </Flex>
   );
-  const Readout = ({ label, value, unit, hint, warn }: { label: string; value: string; unit?: string; hint?: string; warn?: boolean }) => (
+  const Readout = ({ label, value, unit, hint, warn, accent }: { label: string; value: string; unit?: string; hint?: string; warn?: boolean; accent?: boolean }) => (
     <Flex justify="space-between" align="baseline" py={1.5} borderBottom="1px dashed" borderColor={borderColor} columnGap={3} wrap="wrap">
       <Box minW={0}>
         <Text fontSize="13px" color={strongText}>{label}</Text>
         {hint && <Text fontSize="11px" color={mutedText} lineHeight="1.3">{hint}</Text>}
       </Box>
-      <Text fontFamily="mono" fontSize="13px" color={warn ? "orange.400" : strongText} whiteSpace="nowrap" className="num" ml="auto">
+      <Text fontFamily="mono" fontSize="13px" color={warn ? "orange.400" : accent ? "brand.500" : strongText} whiteSpace="nowrap" className="num" ml="auto">
         {value}
         {unit && <Text as="span" color={mutedText} ml={1}>{unit}</Text>}
       </Text>
